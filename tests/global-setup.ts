@@ -1,0 +1,27 @@
+import { mkdtempSync, rmSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import type { TestProject } from "vitest/node";
+import { rebuildDatabase, startPostgres } from "../scripts/lib/embedded-db";
+
+declare module "vitest" {
+  export interface ProvidedContext {
+    databaseUrl: string;
+    uploadDir: string;
+  }
+}
+
+/** One throwaway PostgreSQL server for the whole run, with every migration applied. */
+export default async function setup(project: TestProject) {
+  const dataDir = mkdtempSync(path.join(os.tmpdir(), "groundload-test-db-"));
+  const uploadDir = mkdtempSync(path.join(os.tmpdir(), "groundload-test-uploads-"));
+  const server = await startPostgres({ dataDir, persistent: false });
+  await rebuildDatabase(server);
+  project.provide("databaseUrl", server.url());
+  project.provide("uploadDir", uploadDir);
+  return async () => {
+    await server.stop();
+    rmSync(dataDir, { recursive: true, force: true });
+    rmSync(uploadDir, { recursive: true, force: true });
+  };
+}
