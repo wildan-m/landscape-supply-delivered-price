@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  /* System fonts: zero font downloads, crisp on every platform. */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Brand greens (moss) for actions, and clay for the delivered price accent. */
+  --color-moss-50: #f2f6f0;
+  --color-moss-100: #e1eadb;
+  --color-moss-200: #c3d5b8;
+  --color-moss-300: #9cb98d;
+  --color-moss-400: #739863;
+  --color-moss-500: #567b47;
+  --color-moss-600: #436238;
+  --color-moss-700: #364e2f;
+  --color-moss-800: #2c3f27;
+  --color-moss-900: #233220;
+
+  --color-clay-50: #fbf3ed;
+  --color-clay-100: #f6e2d3;
+  --color-clay-200: #edc3a5;
+  --color-clay-500: #c4683a;
+  --color-clay-600: #a9542b;
+  --color-clay-700: #874223;
+
+  --color-paper: #f7f5f0;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-paper);
+}
+
+/* Numbers in prices and breakdowns line up in columns. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Horizontal chip rows scroll on phones without a visible scrollbar. */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
