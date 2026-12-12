@@ -2,6 +2,12 @@
 
 A marketplace where landscape supply yards list bulk materials (mulch, soil, gravel, stone) and every listing shows a single delivered price: the material for the chosen quantity plus a delivery fee worked out from the route distance between the yard and the buyer's address, the truck class the load needs, and that yard's own delivery rates.
 
+## Walkthrough
+
+![Walkthrough of Groundload: address autocomplete, delivered prices on every listing, truck and per-mile pricing, the delivery radius, a buyer request, and the yard dashboard, rates editor, inbox and listings](docs/groundload-walkthrough.gif)
+
+The recording follows a buyer who enters an address and sees delivered totals, opens listings priced by flat truck fees and by the mile, hits a yard's delivery radius and sends a request, then the yard manager's dashboard, a rate change previewed and saved, the inbox reply, a paused listing and the refusal to edit another yard's listing. Every person, yard and record in it is fictional test data.
+
 ## What it does
 
 **Buyers**
